@@ -1,8 +1,33 @@
 # Cove Desktop
 
-> **A minimalist, macOS-grade Wayland desktop layer for Arch / CachyOS — built around Niri, unified OS-level GTK4 top-bar popovers, and seamless private-cloud integration with Cove.**
+> **A minimalist, macOS-grade Wayland desktop layer for Arch / CachyOS — built around Niri, unified OS-level GTK4 top-bar popovers, and seamless private-cloud integration with [Cove](https://cove.chatmate.city/).**
 >
-> 面向 Arch / CachyOS 的极简、macOS 级流畅 Wayland 桌面层：基于 Niri 横向卷轴分屏、全顶栏统一 GTK4 弹出菜单（系统级接管 `dbusmenu` 托盘应用），并与私有云 **Cove** 深度融合。
+> 面向 Arch / CachyOS 的极简、macOS 级流畅 Wayland 桌面层：基于 Niri 横向卷轴分屏、全顶栏统一 GTK4 弹出菜单（系统级接管 `dbusmenu` 托盘应用），并与私有云 **[Cove](https://cove.chatmate.city/)** 深度融合。
+
+---
+
+## Screenshots (Real Hardware: Fanless 2017 12" MacBook)
+
+### Unified OS-Level Top-Bar Popovers (Wi-Fi · Cove DBusMenu · Calendar · Sound · Battery)
+Every top-bar item opens a consistent, mutually-exclusive GTK4 popover strictly 4px below the `20px` bar — including third-party & first-party `com.canonical.dbusmenu` apps like **[Cove](https://cove.chatmate.city/)** and Viber.
+
+![Unified GTK4 Top-Bar Popovers](./assets/screenshots/unified-popovers.png)
+
+### Native GTK4 Launchpad (`app-grid`)
+![Native GTK4 Launchpad](./assets/screenshots/launchpad.png)
+
+### System Settings & [Cove Private Cloud](https://cove.chatmate.city/)
+| macOS-Inspired System Settings | [Cove](https://cove.chatmate.city/) — Cross-Platform Private Cloud |
+| :---: | :---: |
+| ![System Settings](./assets/screenshots/system-settings.png) | ![Cove App](./assets/screenshots/cove-app.png) |
+
+---
+
+## Powered by [Cove](https://cove.chatmate.city/)
+
+**Cove** is a cross-platform lossless transfer, photo/file sync, and iOS-grade notes cloud where **your data stays 100% yours**:
+- Official Website: **[https://cove.chatmate.city/](https://cove.chatmate.city/)**
+- Desktop & Mobile Releases: **[allinone-web/cove-releases](https://github.com/allinone-web/cove-releases)**
 
 ---
 
