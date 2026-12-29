@@ -1,0 +1,214 @@
+input {
+    keyboard {
+        xkb {
+            layout "us"
+        }
+        repeat-delay 250
+        repeat-rate 35
+    }
+
+    touchpad {
+        tap
+        drag false
+        dwt
+        natural-scroll
+        accel-profile "adaptive"
+        accel-speed -0.085
+        scroll-method "two-finger"
+        scroll-factor 0.5
+    }
+
+}
+
+output "eDP-1" {
+    // scale 1.0 (auto-tuned per display)
+}
+
+layout {
+    gaps 0
+    center-focused-column "never"
+
+    preset-column-widths {
+        proportion 0.4
+        proportion 0.6
+    }
+
+    default-column-width { proportion 0.6; }
+
+    focus-ring {
+        off
+    }
+
+    border {
+        off
+    }
+
+    shadow {
+        off
+    }
+}
+
+prefer-no-csd
+
+cursor {
+    xcursor-theme "macOS"
+    xcursor-size 20
+    hide-when-typing
+}
+
+overview {
+    backdrop-color "#15171c"
+    workspace-shadow {
+        off
+    }
+}
+
+gestures {
+    hot-corners {
+        off
+    }
+    dnd-edge-workspace-switch {
+        trigger-height 0
+        max-speed 0
+    }
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+screenshot-path "~/Pictures/Screenshots/Screenshot-%Y-%m-%d-%H-%M-%S.png"
+
+animations {
+    slowdown 0.75
+    window-resize {
+        off
+    }
+}
+
+environment {
+    XMODIFIERS "@im=fcitx"
+    QT_IM_MODULE "fcitx"
+    SDL_IM_MODULE "fcitx"
+    MOZ_ENABLE_WAYLAND "1"
+    QT_QPA_PLATFORM "wayland;xcb"
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+    LIBVA_DRIVER_NAME "iHD"
+    NO_AT_BRIDGE "1"
+    GSK_RENDERER "gl"
+}
+
+spawn-at-startup "swaybg" "-i" "__HOME__/.local/share/wallpapers/desktop.jpg" "-m" "fill"
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+spawn-at-startup "fcitx5" "-d"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-at-startup "nm-applet" "--indicator"
+
+window-rule {
+    geometry-corner-radius 0
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id=r#"^pavucontrol$"#
+    open-floating true
+}
+
+window-rule {
+    match app-id=r#"^org\.local\.WifiPopover$"#
+    open-floating true
+    default-floating-position x=8 y=4 relative-to="top-left"
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id=r#"^org\.local\.BarPopoverLeft$"#
+    open-floating true
+    default-floating-position x=28 y=4 relative-to="top-left"
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id=r#"^org\.local\.BarPopoverTray$"#
+    open-floating true
+    default-floating-position x=56 y=4 relative-to="top-left"
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id=r#"^org\.local\.BarPopoverRight$"#
+    open-floating true
+    default-floating-position x=8 y=4 relative-to="top-right"
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id=r#"^org\.local\.BarPopoverCenter$"#
+    open-floating true
+    default-floating-position x=0 y=4 relative-to="top"
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id=r#"^org\.local\.SystemSettings$"#
+    default-column-width { proportion 0.5; }
+}
+
+binds {
+    // Spotlight-like launcher & core apps (Mod = Command / Super)
+    Mod+Space { spawn "sh" "-c" "pkill -x fuzzel || exec fuzzel"; }
+    Mod+D { spawn "__HOME__/.local/bin/app-grid"; }
+    Mod+Return { spawn "alacritty"; }
+    Mod+E { spawn "thunar"; }
+
+    // Window lifecycle
+    Mod+Q { close-window; }
+    Mod+Tab { toggle-overview; }
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+V { toggle-window-floating; }
+
+    // Navigation (single-workspace horizontal flow; workspace hotkeys disabled by user preference)
+    Mod+Left  { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+H     { focus-column-left; }
+    Mod+L     { focus-column-right; }
+    // Mod+Up    { focus-workspace-up; }
+    // Mod+Down  { focus-workspace-down; }
+    // Mod+K     { focus-workspace-up; }
+    // Mod+J     { focus-workspace-down; }
+
+    // Move windows
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    // Mod+Shift+Up    { move-column-to-workspace-up; }
+    // Mod+Shift+Down  { move-column-to-workspace-down; }
+
+    // Column width fine-tuning
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+
+    // Screenshots (macOS-like)
+    Mod+Shift+4 { screenshot; }
+    Mod+Shift+3 { screenshot-screen; }
+
+    // Lock & Session
+    Mod+Shift+L { spawn "swaylock" "-f" "-c" "15171c"; }
+    Mod+Shift+E { quit; }
+
+    // Hardware Audio & Brightness keys
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "set" "+5%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
+    XF86KbdBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "-d" "*kbd_backlight" "set" "+10%"; }
+    XF86KbdBrightnessDown allow-when-locked=true { spawn "brightnessctl" "-d" "*kbd_backlight" "set" "10%-"; }
+}

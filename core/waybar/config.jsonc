@@ -1,0 +1,102 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 20,
+  "spacing": 10,
+  "modules-left": [
+    "network",
+    "custom/fcitx",
+    "custom/cove",
+    "custom/viber",
+    "tray"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "wireplumber",
+    "battery"
+  ],
+  "network": {
+    "cursor": false,
+    "tooltip": false,
+    "format-wifi": "<span rise='4000'>⁠</span><span font='JetBrainsMono Nerd Font Propo 8.9'>󰢾</span>",
+    "format-ethernet": "<span rise='4000'>⁠</span><span font='JetBrainsMono Nerd Font Propo 8.9'>󰈀</span>",
+    "format-disconnected": "<span rise='4000'>⁠</span><span font='JetBrainsMono Nerd Font Propo 8.9' foreground='#5a616e'>󰢾</span>",
+    "on-click": "~/.config/waybar/scripts/wifi-menu.py",
+    "on-click-right": "nm-connection-editor"
+  },
+  "custom/fcitx": {
+    "cursor": false,
+    "tooltip": false,
+    "exec": "~/.config/waybar/scripts/fcitx-im.sh",
+    "return-type": "json",
+    "on-click": "~/.config/waybar/scripts/bar-popover.py input",
+    "on-click-right": "fcitx5-remote -t"
+  },
+  "custom/cove": {
+    "cursor": false,
+    "tooltip": false,
+    "exec": "~/.config/waybar/scripts/sni-status.sh com.firstgate.cove Cove",
+    "return-type": "json",
+    "on-click": "~/.config/waybar/scripts/bar-popover.py dbusmenu com.firstgate.cove"
+  },
+  "custom/viber": {
+    "cursor": false,
+    "tooltip": false,
+    "exec": "~/.config/waybar/scripts/sni-status.sh ViberPC Viber",
+    "return-type": "json",
+    "on-click": "~/.config/waybar/scripts/bar-popover.py dbusmenu ViberPC"
+  },
+  "tray": {
+    "icon-size": 11,
+    "spacing": 6,
+    "ignore-list": [
+      "Fcitx",
+      "nm-applet",
+      "com.firstgate.cove",
+      "ViberPC"
+    ]
+  },
+  "clock": {
+    "cursor": false,
+    "tooltip": false,
+    "format": "{:%H:%M  %m/%d %a}",
+    "on-click": "~/.config/waybar/scripts/bar-popover.py clock"
+  },
+  "wireplumber": {
+    "cursor": false,
+    "tooltip": false,
+    "format": "<span font='JetBrainsMono Nerd Font Propo 8.5'>{icon}</span> {volume}",
+    "format-muted": "<span font='JetBrainsMono Nerd Font Propo 8.5' foreground='#767d8a'>󰖁</span>",
+    "format-icons": [
+      "󰕿",
+      "󰖀",
+      "󰕾"
+    ],
+    "on-click": "~/.config/waybar/scripts/bar-popover.py audio",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-"
+  },
+  "battery": {
+    "cursor": false,
+    "tooltip": false,
+    "interval": 60,
+    "states": {
+      "warning": 25,
+      "critical": 12
+    },
+    "format": "<span rise='1950'>⁠</span>{capacity}% <span font='JetBrainsMono Nerd Font Propo 9' rise='-520'>{icon}</span>",
+    "format-charging": "<span rise='1950'>⁠</span>{capacity}%+ <span font='JetBrainsMono Nerd Font Propo 9' rise='-520'>{icon}</span>",
+    "format-plugged": "<span rise='1950'>⁠</span>{capacity}% <span font='JetBrainsMono Nerd Font Propo 9' rise='-520'>{icon}</span>",
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "on-click": "~/.config/waybar/scripts/bar-popover.py battery"
+  }
+}

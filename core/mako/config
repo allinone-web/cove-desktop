@@ -1,0 +1,10 @@
+font=Adwaita Sans 9.5
+width=260
+background-color=#1b1e25
+text-color=#eef1f6
+border-color=#303540
+border-size=1
+border-radius=10
+padding=10
+margin=10
+default-timeout=3500

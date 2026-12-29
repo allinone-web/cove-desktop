@@ -1,0 +1,11 @@
+_tmp/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.bak
+*.old
+*.tmp
+*.pkg.tar.zst
+pkg/
+src/

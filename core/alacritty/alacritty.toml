@@ -1,0 +1,20 @@
+[window]
+padding = { x = 14, y = 12 }
+
+[font]
+normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+size = 10.0
+
+[colors.primary]
+background = "#16181d"
+foreground = "#e6e9ef"
+
+[keyboard]
+bindings = [
+  { key = "C", mods = "Control", action = "Copy" },
+  { key = "C", mods = "Control|Shift", chars = "\u0003" },
+  { key = "V", mods = "Control", action = "Paste" },
+  { key = "C", mods = "Super", action = "Copy" },
+  { key = "C", mods = "Super|Shift", chars = "\u0003" },
+  { key = "V", mods = "Super", action = "Paste" },
+]

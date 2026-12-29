@@ -1,0 +1,6 @@
+/* Disable GTK3 CSD window drop shadows (eliminates seam shadows & saves iGPU fillrate) */
+decoration,
+window.csd decoration {
+    box-shadow: none;
+    margin: 0;
+}

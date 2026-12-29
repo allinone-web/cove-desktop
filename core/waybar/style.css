@@ -1,0 +1,117 @@
+/* THEME_VARS_START */
+@define-color bar_bg #15171c;
+@define-color bar_fg rgba(245, 247, 250, 0.90);
+@define-color bar_fg_dim rgba(245, 247, 250, 0.78);
+@define-color bar_fg_hi rgba(255, 255, 255, 0.96);
+/* THEME_VARS_END */
+
+* {
+  font-family: "Adwaita Sans", "Noto Sans CJK SC", sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+window#waybar {
+  background: @bar_bg;
+  color: @bar_fg;
+}
+
+.modules-left {
+  padding-left: 10px;
+}
+
+.modules-right {
+  padding-right: 10px;
+}
+
+#clock {
+  color: @bar_fg_hi;
+}
+
+#network, #custom-fcitx, #custom-cove, #custom-viber, #tray, #wireplumber, #battery {
+  padding: 0 2px;
+  color: @bar_fg;
+}
+
+#custom-cove, #custom-viber {
+  color: @bar_fg_dim;
+}
+
+
+#custom-fcitx.en {
+  color: @bar_fg_dim;
+}
+
+#custom-fcitx.cn {
+  color: @bar_fg_hi;
+}
+
+#battery.warning {
+  color: #f5c26b;
+}
+
+#battery.critical {
+  color: #ff6b6b;
+}
+
+/* Native tray (dbusmenu / StatusNotifierItem) popup menu — aligned 1:1 with GTK4 popovers */
+menu {
+  background-color: #1b1e25;
+  color: #eef1f6;
+  border: 1px solid #303540;
+  border-radius: 10px;
+  padding: 6px;
+  min-width: 200px;
+}
+
+menu menuitem {
+  background-color: transparent;
+  background-image: none;
+  color: #e6eaf0;
+  border-radius: 6px;
+  padding: 5px 10px;
+  min-height: 26px;
+}
+
+menu menuitem label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #e6eaf0;
+}
+
+menu menuitem:hover {
+  background-color: #272c36;
+  color: #ffffff;
+}
+
+menu menuitem:hover label {
+  color: #ffffff;
+}
+
+menu menuitem:active {
+  background-color: #313744;
+  color: #ffffff;
+}
+
+menu menuitem:disabled,
+menu menuitem:disabled label {
+  color: #828998;
+}
+
+menu menuitem check {
+  min-width: 13px;
+  min-height: 13px;
+  margin-right: 6px;
+  color: #6ea8fe;
+}
+
+menu separator {
+  background-color: #2c313c;
+  min-height: 1px;
+  margin: 4px 6px;
+}
